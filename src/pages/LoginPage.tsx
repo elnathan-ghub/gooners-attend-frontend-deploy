@@ -1,14 +1,19 @@
-﻿import { FormEvent, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, type FormEvent } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import type { UserRole } from '../types/attendance';
 
 export function LoginPage() {
+  const { login } = useAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [role, setRole] = useState<UserRole>('student');
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    navigate('/check-in');
+    login(email, role);
+    navigate(role === 'lecturer' ? '/dashboard' : '/check-in');
   };
 
   return (
@@ -24,7 +29,7 @@ export function LoginPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm"
-            placeholder="name@st.ug.edu.gh"
+            placeholder="peasawyerr@st.ug.edu.gh"
           />
         </div>
         <div>
@@ -37,10 +42,27 @@ export function LoginPage() {
             className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm"
           />
         </div>
-        <button type="submit" className="w-full rounded-lg bg-emerald-500 py-2 text-sm font-semibold text-slate-950 hover:bg-emerald-400">
+        <div>
+          <label className="block text-sm text-slate-300 mb-1">Role</label>
+          <select
+            value={role}
+            onChange={(e) => setRole(e.target.value as UserRole)}
+            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm"
+          >
+            <option value="student">Student</option>
+            <option value="lecturer">Lecturer</option>
+          </select>
+        </div>
+        <button
+          type="submit"
+          className="w-full rounded-lg bg-emerald-500 py-2 text-sm font-semibold text-slate-950 hover:bg-emerald-400"
+        >
           Continue
         </button>
       </form>
+      <p className="text-xs text-slate-400 mt-4">
+        Need an account? <Link to="/register" className="text-emerald-400 underline">Register</Link>
+      </p>
     </section>
   );
 }
