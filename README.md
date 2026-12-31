@@ -36,4 +36,9 @@ Frontend web application for **Gooners Attend** (DCIT 323 — Group G36), built 
 - Once the backend API routes and Render URL are live, add `VITE_API_URL` in the Vercel project environment variables.
 
 ## Screenshots
-_Desktop (1280×720) and mobile (390×844) screenshots will be added in `docs/screenshots/`._
+
+- Desktop (`1280×720`, guest preview): `docs/screenshots/desktop.png`
+- Mobile (`390×844`, guest preview): `docs/screenshots/mobile.png`
+
+![Desktop view](./docs/screenshots/desktop.png)
+![Mobile view](./docs/screenshots/mobile.png)
